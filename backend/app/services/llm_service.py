@@ -114,22 +114,16 @@ async def _call_llm(provider: str, ocr_text: str, settings) -> str:
 
     if provider == "claude":
         return await _call_claude(user_prompt, settings)
+    elif provider == "groq":
+        return await _call_groq(user_prompt, settings)
     elif provider == "openai":
-        # TODO FASE 2: Implementar integración con OpenAI
-        # from openai import AsyncOpenAI
-        # client = AsyncOpenAI(api_key=settings.LLM_API_KEY)
-        # response = await client.chat.completions.create(...)
-        raise NotImplementedError("Proveedor OpenAI no implementado. Configure LLM_PROVIDER=claude.")
+        return await _call_openai_compatible(user_prompt, settings, base_url="https://api.openai.com/v1")
     elif provider == "deepseek":
-        # TODO FASE 2: Implementar integración con DeepSeek
-        # URL base: https://api.deepseek.com/v1
-        raise NotImplementedError("Proveedor DeepSeek no implementado. Configure LLM_PROVIDER=claude.")
+        return await _call_openai_compatible(user_prompt, settings, base_url="https://api.deepseek.com/v1")
     elif provider == "qwen":
-        # TODO FASE 2: Implementar integración con Qwen
-        # URL base: https://dashscope.aliyuncs.com/api/v1
-        raise NotImplementedError("Proveedor Qwen no implementado. Configure LLM_PROVIDER=claude.")
+        return await _call_openai_compatible(user_prompt, settings, base_url="https://dashscope.aliyuncs.com/compatible-mode/v1")
     else:
-        raise ValueError(f"Proveedor LLM desconocido: '{provider}'. Use: claude, openai, deepseek, qwen.")
+        raise ValueError(f"Proveedor LLM desconocido: '{provider}'. Use: claude, groq, openai, deepseek, qwen.")
 
 
 async def _call_claude(user_prompt: str, settings) -> str:
@@ -144,3 +138,54 @@ async def _call_claude(user_prompt: str, settings) -> str:
         messages=[{"role": "user", "content": user_prompt}],
     )
     return message.content[0].text
+
+
+async def _call_groq(user_prompt: str, settings) -> str:
+    """
+    Llama a Groq (https://groq.com) — API key gratuita, sin tarjeta de crédito.
+    Modelos recomendados: llama-3.3-70b-versatile, mixtral-8x7b-32768
+    Obtener API key gratis en: https://console.groq.com
+    """
+    import httpx
+
+    model = settings.LLM_MODEL if settings.LLM_MODEL else "llama-3.3-70b-versatile"
+    headers = {
+        "Authorization": f"Bearer {settings.LLM_API_KEY}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_prompt},
+        ],
+        "max_tokens": 4096,
+        "temperature": 0.1,
+    }
+    async with httpx.AsyncClient(timeout=60) as client:
+        resp = await client.post("https://api.groq.com/openai/v1/chat/completions", json=payload, headers=headers)
+        resp.raise_for_status()
+        return resp.json()["choices"][0]["message"]["content"]
+
+
+async def _call_openai_compatible(user_prompt: str, settings, base_url: str) -> str:
+    """Cliente genérico para cualquier API compatible con OpenAI (OpenAI, DeepSeek, Qwen)."""
+    import httpx
+
+    headers = {
+        "Authorization": f"Bearer {settings.LLM_API_KEY}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": settings.LLM_MODEL,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_prompt},
+        ],
+        "max_tokens": 4096,
+        "temperature": 0.1,
+    }
+    async with httpx.AsyncClient(timeout=60) as client:
+        resp = await client.post(f"{base_url}/chat/completions", json=payload, headers=headers)
+        resp.raise_for_status()
+        return resp.json()["choices"][0]["message"]["content"]

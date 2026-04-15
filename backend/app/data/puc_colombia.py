@@ -1,0 +1,107 @@
+"""
+Plan Único de Cuentas (PUC) colombiano — cuentas más utilizadas en contabilidad PYME.
+Fuente: Decreto 2649 de 1993, actualizado con NIIF para PYMES.
+"""
+
+PUC_ACCOUNTS = [
+    # CLASE 1 - ACTIVOS (naturaleza: debito)
+    {"codigo": "1105", "nombre": "Caja general", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1110", "nombre": "Bancos", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1115", "nombre": "Remesas en tránsito", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1120", "nombre": "Cuentas de ahorro", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1305", "nombre": "Clientes nacionales", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1310", "nombre": "Clientes del exterior", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1330", "nombre": "Anticipos y avances", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1335", "nombre": "Depósitos", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1340", "nombre": "Promesas de compraventa", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1345", "nombre": "Ingresos por cobrar", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1355", "nombre": "Cuotas por cobrar", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1360", "nombre": "Reclamaciones", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1365", "nombre": "Cuentas por cobrar a socios y accionistas", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1370", "nombre": "Cuentas por cobrar a directores", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1380", "nombre": "Deudores varios", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1405", "nombre": "Materias primas", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1430", "nombre": "Productos terminados", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1435", "nombre": "Mercancías no fabricadas por la empresa", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1455", "nombre": "Inventarios en tránsito", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1520", "nombre": "Construcciones y edificaciones", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1524", "nombre": "Maquinaria y equipo", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1528", "nombre": "Equipo de oficina", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1532", "nombre": "Equipo de computación y comunicación", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1540", "nombre": "Flota y equipo de transporte", "clase": 1, "naturaleza": "debito"},
+    {"codigo": "1592", "nombre": "Depreciación acumulada (CR)", "clase": 1, "naturaleza": "credito"},
+
+    # CLASE 2 - PASIVOS (naturaleza: credito)
+    {"codigo": "2105", "nombre": "Bancos nacionales", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2110", "nombre": "Corporaciones financieras", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2205", "nombre": "Proveedores nacionales", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2210", "nombre": "Proveedores del exterior", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2335", "nombre": "Costos y gastos por pagar", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2360", "nombre": "Dividendos y participaciones por pagar", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2365", "nombre": "Retención en la fuente", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2367", "nombre": "Impuesto a las ventas retenido (ReteIVA)", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2368", "nombre": "Impuesto de industria y comercio retenido (ReteICA)", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2370", "nombre": "Retenciones y aportes de nómina", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2380", "nombre": "Acreedores varios", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2404", "nombre": "IVA descontable", "clase": 2, "naturaleza": "debito"},
+    {"codigo": "2408", "nombre": "IVA generado", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2412", "nombre": "IVA retenido", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2505", "nombre": "Salarios por pagar", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2510", "nombre": "Cesantías consolidadas", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2515", "nombre": "Intereses sobre cesantías", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2520", "nombre": "Prima de servicios", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2525", "nombre": "Vacaciones consolidadas", "clase": 2, "naturaleza": "credito"},
+    {"codigo": "2605", "nombre": "Para obligaciones fiscales", "clase": 2, "naturaleza": "credito"},
+
+    # CLASE 3 - PATRIMONIO (naturaleza: credito)
+    {"codigo": "3105", "nombre": "Capital suscrito y pagado", "clase": 3, "naturaleza": "credito"},
+    {"codigo": "3115", "nombre": "Aportes sociales", "clase": 3, "naturaleza": "credito"},
+    {"codigo": "3205", "nombre": "Prima en colocación de acciones", "clase": 3, "naturaleza": "credito"},
+    {"codigo": "3305", "nombre": "Reserva legal", "clase": 3, "naturaleza": "credito"},
+    {"codigo": "3505", "nombre": "Utilidad del ejercicio", "clase": 3, "naturaleza": "credito"},
+    {"codigo": "3510", "nombre": "Pérdida del ejercicio", "clase": 3, "naturaleza": "debito"},
+    {"codigo": "3605", "nombre": "Utilidades acumuladas", "clase": 3, "naturaleza": "credito"},
+    {"codigo": "3610", "nombre": "Pérdidas acumuladas", "clase": 3, "naturaleza": "debito"},
+
+    # CLASE 4 - INGRESOS (naturaleza: credito)
+    {"codigo": "4105", "nombre": "Industria manufacturera", "clase": 4, "naturaleza": "credito"},
+    {"codigo": "4110", "nombre": "Comercio al por mayor", "clase": 4, "naturaleza": "credito"},
+    {"codigo": "4115", "nombre": "Comercio al por menor", "clase": 4, "naturaleza": "credito"},
+    {"codigo": "4120", "nombre": "Servicios", "clase": 4, "naturaleza": "credito"},
+    {"codigo": "4135", "nombre": "Comercio al por mayor y al por menor", "clase": 4, "naturaleza": "credito"},
+    {"codigo": "4210", "nombre": "Financieros", "clase": 4, "naturaleza": "credito"},
+    {"codigo": "4245", "nombre": "Utilidad en venta de propiedades", "clase": 4, "naturaleza": "credito"},
+    {"codigo": "4295", "nombre": "Diversos", "clase": 4, "naturaleza": "credito"},
+
+    # CLASE 5 - GASTOS OPERACIONALES (naturaleza: debito)
+    {"codigo": "5105", "nombre": "Gastos de personal", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5110", "nombre": "Honorarios", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5115", "nombre": "Impuestos (ICA, predial, etc.)", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5120", "nombre": "Arrendamientos", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5125", "nombre": "Contribuciones y afiliaciones", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5130", "nombre": "Seguros", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5135", "nombre": "Servicios (luz, agua, internet, teléfono)", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5140", "nombre": "Gastos legales", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5145", "nombre": "Mantenimiento y reparaciones", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5150", "nombre": "Adecuaciones e instalaciones", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5155", "nombre": "Gastos de viaje", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5160", "nombre": "Depreciaciones", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5165", "nombre": "Amortizaciones", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5195", "nombre": "Diversos gastos operacionales", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5205", "nombre": "Gastos no operacionales", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5210", "nombre": "Financieros", "clase": 5, "naturaleza": "debito"},
+    {"codigo": "5215", "nombre": "Gastos extraordinarios", "clase": 5, "naturaleza": "debito"},
+
+    # CLASE 6 - COSTOS DE VENTAS (naturaleza: debito)
+    {"codigo": "6105", "nombre": "Costos de ventas de manufactura", "clase": 6, "naturaleza": "debito"},
+    {"codigo": "6205", "nombre": "Compras de mercancía", "clase": 6, "naturaleza": "debito"},
+    {"codigo": "6210", "nombre": "Devoluciones en compras", "clase": 6, "naturaleza": "credito"},
+    {"codigo": "6215", "nombre": "Descuentos en compras", "clase": 6, "naturaleza": "credito"},
+    {"codigo": "6225", "nombre": "Transporte, fletes y acarreos", "clase": 6, "naturaleza": "debito"},
+    {"codigo": "6230", "nombre": "Seguros de mercancía", "clase": 6, "naturaleza": "debito"},
+
+    # CLASE 7 - COSTOS DE PRODUCCIÓN (naturaleza: debito)
+    {"codigo": "7105", "nombre": "Materias primas y materiales", "clase": 7, "naturaleza": "debito"},
+    {"codigo": "7205", "nombre": "Mano de obra directa", "clase": 7, "naturaleza": "debito"},
+    {"codigo": "7305", "nombre": "Costos indirectos de producción", "clase": 7, "naturaleza": "debito"},
+]
